@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>items</title>
+</head>
+<body>
+    <h3>Insert Item</h3>
+    Title: <input type="text" id="t1" /><br />
+    Description: <input type="text" id="d1" /><br />
+    Price: <input type="number" id="p1" /><br />
+    <button onclick="additem()">Insert</button>
+    <p id="msg"></p>
+
+    <h3>Get Item</h3>
+    Title: <input type="text" id="t2" />
+    <p id="result"></p>
+    <button onclick="getitem()">Request</button>
+
+    <script>
+        function additem() {
+            var item = {
+                title: document.getElementById("t1").value,
+                description: document.getElementById("d1").value,
+                price: document.getElementById("p1").value
+            };
+            fetch("/api/BK", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(item)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("msg").innerHTML = "Item " + data.title + " added";
+                });
+        }
+
+        function getitem() {
+            var title = document.getElementById("t2").value;
+            fetch("/api/BK/" + title)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("result").innerHTML = "Description: " + data.description + " and price: " + data.price;
+                });
+        }
+    </script>
+</body>
+</html>
